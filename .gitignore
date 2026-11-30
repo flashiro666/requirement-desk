@@ -1,0 +1,13 @@
+node_modules/
+.tmp/
+docs/screenshots/*.tmp.png
+*.log
+.DS_Store
+Thumbs.db
+# Qoder Sites 发布绑定，含账号与项目 ID，不公开
+*.qoder.site
+# 站点上的源码下载包由仓库内容构建，不重复入库
+site/source.zip
+# 内部参赛材料（含待填信息），不公开
+docs/competition-submission.md
+docs/competition-research.md

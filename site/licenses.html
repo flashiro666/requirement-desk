@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第三方许可 · 要求对照台</title>
+  <meta name="description" content="要求对照台使用的开源库及其许可证。所有库都自托管，运行时不请求外部服务。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f2328'/%3E%3Cpath d='M9 16.5l4.2 4.2L23 11' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --ink: #1f2328;
+      --ink-soft: #424a53;
+      --ink-mute: #6e7781;
+      --line: #e4e4e1;
+      --paper: #f6f6f4;
+      --card: #fff;
+      --accent: #1f2328;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.65; }
+    header { border-bottom: 1px solid var(--line); background: #fff; }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 0 28px; }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 56px; gap: 16px; }
+    header a.brand { color: var(--ink); font-weight: 700; text-decoration: none; letter-spacing: .01em; }
+    header a.back { color: var(--ink-mute); font-size: 13px; text-decoration: none; }
+    header a.back:hover { color: var(--ink); }
+    main { padding: 48px 0 72px; }
+    h1 { font-size: 28px; line-height: 1.3; margin: 0 0 10px; letter-spacing: -.01em; }
+    p.lead { margin: 0 0 32px; color: var(--ink-soft); }
+    .note { border: 1px solid #e6dcc0; background: #fffaf0; border-radius: 8px; padding: 14px 16px; font-size: 13.5px; color: #6b531f; margin: 0 0 28px; }
+    .lib { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin: 0 0 14px; }
+    .lib h2 { font-size: 16px; margin: 0 0 6px; }
+    .meta { color: var(--ink-mute); font-size: 12.5px; margin: 0 0 8px; }
+    .lib p { margin: 0 0 6px; font-size: 13.5px; color: var(--ink-soft); }
+    code { background: #f1f1ee; border-radius: 4px; padding: 1px 5px; font-size: 12.5px; }
+    a { color: #1a56b0; }
+    footer { border-top: 1px solid var(--line); padding: 20px 0 36px; color: var(--ink-mute); font-size: 12.5px; }
+    ul { margin: 6px 0 0 18px; padding: 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="./index.html">要求对照台</a>
+      <a class="back" href="./index.html">← 返回应用</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>第三方许可</h1>
+    <p class="lead">要求对照台把下面这些开源库放在自己的站点里，不经过任何 CDN，也不把文件发到外部。这里保留它们的版权与许可声明，方便审计。</p>
+    <p class="note">这些库只在浏览器内解析你选择的文件；解析结果只写入当前页面的文本框，不会上传。许可证全文随库一起放在 <code>assets/vendor/</code> 下。</p>
+
+    <section class="lib">
+      <h2>fflate <span style="font-weight:400;color:var(--ink-mute)">0.8.2</span></h2>
+      <p class="meta">MIT · 解压 DOCX / PPTX / XLSX 的 ZIP 容器 · <a href="https://github.com/101arrowz/fflate" target="_blank" rel="noopener">上游仓库</a></p>
+      <p>本站直接使用其 ESM 构建 <code>fflate.js</code>，未修改源码。完整许可见 <a href="./assets/vendor/fflate/LICENSE">fflate/LICENSE</a>。</p>
+    </section>
+
+    <section class="lib">
+      <h2>PDF.js <span style="font-weight:400;color:var(--ink-mute)">pdfjs-dist 6.5.438（legacy）</span></h2>
+      <p class="meta">Apache-2.0 · 从 PDF 中提取文字层 · <a href="https://github.com/mozilla/pdf.js" target="_blank" rel="noopener">上游仓库</a></p>
+      <p>使用 <code>legacy/build/pdf.min.mjs</code> 与同版本 worker；为了在静态服务器上稳定加载模块，文件只从 <code>.mjs</code> 重命名为 <code>.js</code>，内容未修改。中文 PDF 需要的 <code>cmaps/</code> 也一并自托管。完整许可见 <a href="./assets/vendor/pdfjs/LICENSE">pdfjs/LICENSE</a>；cmaps 附带的许可见 <a href="./assets/vendor/pdfjs/cmaps/LICENSE">pdfjs/cmaps/LICENSE</a>。</p>
+    </section>
+
+    <section class="lib">
+      <h2>SheetJS Community Edition <span style="font-weight:400;color:var(--ink-mute)">0.20.3</span></h2>
+      <p class="meta">Apache-2.0 · 读取 XLSX 表格 · <a href="https://docs.sheetjs.com/" target="_blank" rel="noopener">上游文档</a></p>
+      <p>使用 <code>xlsx.mini.min.js</code>，未修改源码。完整许可见 <a href="./assets/vendor/sheetjs/LICENSE">sheetjs/LICENSE</a>。</p>
+    </section>
+
+    <section class="lib">
+      <h2>本站自己的代码</h2>
+      <p class="meta">除上面三个库以外，界面、规则引擎、导出与测试代码均为本项目编写；没有引入其他运行时依赖，也没有外部字体、图标或图片请求。</p>
+      <p>仓库内的虚构案例只用于演示，不对应任何真实学生作业。</p>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">要求对照台 · 交作业前，把每一条要求对一遍。数据默认只留在当前浏览器。</div>
+  </footer>
+</body>
+</html>

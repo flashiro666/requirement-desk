@@ -1,0 +1,17 @@
+{
+  "name": "requirement-desk",
+  "version": "1.3.0",
+  "private": true,
+  "type": "module",
+  "description": "要求对照台：交作业前，把评分标准与自己的草稿对照，查出可能漏掉的条款。纯静态、无构建步骤。",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "check:cases": "node scripts/verify-cases.mjs",
+    "check:browser": "node scripts/browser-check.mjs",
+    "check:all": "node --test \"tests/*.test.mjs\" && node scripts/verify-cases.mjs && node scripts/browser-check.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
